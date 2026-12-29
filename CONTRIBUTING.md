@@ -49,6 +49,8 @@ fix(currency): keep cents when converting to EUR
 docs: clarify markup example
 ```
 
+Pull requests opened by the repository owner merge automatically once CI passes. Open one as a draft to hold it back.
+
 ## Conduct
 
 Be respectful and constructive. Harassment or discrimination of any kind is not accepted.

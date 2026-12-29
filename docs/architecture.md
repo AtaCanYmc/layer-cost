@@ -51,6 +51,7 @@ The service worker is not active under `npm run dev`. Use `npm run build` and `n
 
 - `ci.yml` runs lint and build on pull requests and on pushes to `main`.
 - `deploy.yml` publishes `dist/` to GitHub Pages on every push to `main`.
+- `auto-merge.yml` merges pull requests once CI passes, if they were opened by the repository owner or are minor and patch updates from Dependabot. Drafts, major updates and changes to workflow files are merged by hand. It then starts the deploy and release workflows.
 - `release-please.yml` keeps a release pull request open. Merging it updates `CHANGELOG.md` and the version in `package.json`, then tags the release.
 
 The version shown in Settings is read from `package.json` at build time.
