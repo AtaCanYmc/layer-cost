@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.3.0](https://github.com/AtaCanYmc/layer-cost/compare/layer-cost-v1.2.0...layer-cost-v1.3.0) (2026-12-29)
+
+
+### Features
+
+* add guide page and fix site metadata ([ccc9968](https://github.com/AtaCanYmc/layer-cost/commit/ccc9968d199e60985a9a06b20c27c0831534eaff))
+* add guide page and rewrite documentation ([78229ea](https://github.com/AtaCanYmc/layer-cost/commit/78229ead56bc4227d48ec0dca80cf8983eb51033))
+
+
+### Bug Fixes
+
+* **presets:** convert preset prices to the selected currency ([62b15e7](https://github.com/AtaCanYmc/layer-cost/commit/62b15e7e034a62de6ceaf08ca2fd20168c6bd2a1))
+* **presets:** convert preset prices to the selected currency ([c0e3c1c](https://github.com/AtaCanYmc/layer-cost/commit/c0e3c1c98ee758eb11b1eab7ea2c2be34b3fb7ca))
+
 ## [1.2.0](https://github.com/AtaCanYmc/layer-cost/compare/layer-cost-v1.1.0...layer-cost-v1.2.0) (2026-08-31)
 
 
