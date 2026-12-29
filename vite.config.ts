@@ -2,10 +2,22 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import pkg from './package.json' with { type: 'json' }
 
 // https://vite.dev/config/
 export default defineConfig({
   base: '/layer-cost/',
+  define: {
+    __APP_VERSION__: JSON.stringify(pkg.version),
+  },
+  build: {
+    rolldownOptions: {
+      input: {
+        app: 'index.html',
+        guide: 'guide/index.html',
+      },
+    },
+  },
   plugins: [
     react(),
     tailwindcss(),
@@ -42,7 +54,9 @@ export default defineConfig({
         ]
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2,webmanifest}']
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2,webmanifest}'],
+        // Without this, an installed app answers /guide with the calculator shell.
+        navigateFallbackDenylist: [/\/guide(\/|$)/]
       }
     })
   ],

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How to price a 3D print | LayerCost guide</title>
+    <meta name="description" content="How LayerCost turns filament, electricity, machine wear, labor, failure risk and markup into a sale price, with a worked example." />
+    <meta name="theme-color" content="#33405a" />
+    <link rel="canonical" href="https://atacanymc.com.tr/layer-cost/guide/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="LayerCost" />
+    <meta property="og:title" content="How to price a 3D print" />
+    <meta property="og:description" content="Seven layers make up the price of a printed part. A worked example with every formula." />
+    <meta property="og:url" content="https://atacanymc.com.tr/layer-cost/guide/" />
+    <meta property="og:image" content="https://atacanymc.com.tr/layer-cost/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="LayerCost, a 3D printing cost calculator" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./guide.css" />
+    <script>
+      try {
+        const theme = localStorage.getItem('layercost_theme_v1');
+        const dark = theme ? theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', dark);
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <div class="hero">
+      <header class="wrap bar">
+        <a class="brand" href="../">LayerCost</a>
+        <nav aria-label="Main">
+          <a href="#formulas">Formulas</a>
+          <a href="#using">Using the app</a>
+          <a href="#limits">Limits</a>
+          <a href="https://github.com/AtaCanYmc/layer-cost">GitHub</a>
+        </nav>
+      </header>
+
+      <div class="wrap hero-grid">
+        <div>
+          <h1>A printed part costs more than its plastic.</h1>
+          <p class="lede">
+            This desk organizer uses $2.40 of filament and should sell for $15.00.
+            LayerCost works out the difference, one layer at a time.
+          </p>
+          <p class="actions">
+            <a class="button" href="../">Open the calculator</a>
+            <a class="text-link" href="#formulas">See the formulas</a>
+          </p>
+          <p class="small">Free and MIT licensed. No account.</p>
+        </div>
+
+        <figure class="price">
+          <div class="stack" aria-hidden="true">
+            <i class="profit" style="--share: 28.6"></i>
+            <i class="risk" style="--share: 6.5"></i>
+            <i class="extras" style="--share: 3.3"></i>
+            <i class="labor" style="--share: 40"></i>
+            <i class="wear" style="--share: 4.2"></i>
+            <i class="power" style="--share: 1.4"></i>
+            <i class="filament" style="--share: 16"></i>
+          </div>
+          <table>
+            <caption>120 g of PLA, 4 h 30 min, 20 min of labor</caption>
+            <thead class="sr-only">
+              <tr><th scope="col">Layer</th><th scope="col">Amount</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row" class="profit">Markup, 40%</th><td>$4.29</td></tr>
+              <tr><th scope="row" class="risk">Failure buffer, 10%</th><td>$0.97</td></tr>
+              <tr><th scope="row" class="extras">Extras</th><td>$0.50</td></tr>
+              <tr><th scope="row" class="labor">Labor</th><td>$6.00</td></tr>
+              <tr><th scope="row" class="wear">Machine wear</th><td>$0.63</td></tr>
+              <tr><th scope="row" class="power">Electricity</th><td>$0.21</td></tr>
+              <tr><th scope="row" class="filament">Filament</th><td>$2.40</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><th scope="row">Sale price</th><td>$15.00</td></tr>
+            </tfoot>
+          </table>
+        </figure>
+      </div>
+    </div>
+
+    <main id="main">
+      <section class="wrap" id="formulas">
+        <h2>How each layer is calculated</h2>
+        <p class="intro">The numbers below are the inputs for the part above. Replace them with yours in the calculator.</p>
+
+        <dl class="formulas">
+          <div>
+            <dt class="filament">Filament</dt>
+            <dd>
+              <p>Spool price divided by spool weight, times the grams your slicer reports. Include supports and purge waste.</p>
+              <code>$20 ÷ 1000 g × 120 g = $2.40</code>
+            </dd>
+          </div>
+          <div>
+            <dt class="power">Electricity</dt>
+            <dd>
+              <p>Average draw in kilowatts, times hours, times your tariff. Use a measured average if you have one, since rated power overstates it.</p>
+              <code>280 W ÷ 1000 × 4.5 h × $0.17 = $0.21</code>
+            </dd>
+          </div>
+          <div>
+            <dt class="wear">Machine wear</dt>
+            <dd>
+              <p>The printer's purchase price spread over the hours you expect it to last.</p>
+              <code>$699 ÷ 5000 h × 4.5 h = $0.63</code>
+            </dd>
+          </div>
+          <div>
+            <dt class="labor">Labor</dt>
+            <dd>
+              <p>Hands-on minutes only: slicing, removing supports, sanding, packing. Print time is already covered by wear and electricity.</p>
+              <code>20 min ÷ 60 × $18 = $6.00</code>
+            </dd>
+          </div>
+          <div>
+            <dt class="extras">Extras</dt>
+            <dd>
+              <p>Screws, magnets, boxes, alcohol. Entered as one flat amount per job.</p>
+              <code>$0.50</code>
+            </dd>
+          </div>
+          <div>
+            <dt class="risk">Failure buffer</dt>
+            <dd>
+              <p>A percentage added to the base cost, so good prints pay for the failed ones.</p>
+              <code>$9.74 × 10% = $0.97</code>
+            </dd>
+          </div>
+          <div>
+            <dt class="profit">Markup</dt>
+            <dd>
+              <p>A percentage added after the failure buffer.</p>
+              <code>$10.72 × 40% = $4.29</code>
+            </dd>
+          </div>
+        </dl>
+
+        <aside class="note">
+          <h3>Markup is not margin</h3>
+          <p>
+            The app labels this field "profit margin", but it is applied on top of cost, which makes it a markup.
+            A 40% markup leaves 28.6% of the sale price as profit. To keep a true 40% margin, enter 66.7%.
+          </p>
+        </aside>
+      </section>
+
+      <section class="wrap" id="using">
+        <h2>Using the app</h2>
+        <figure class="shot">
+          <picture>
+            <source media="(max-width: 640px)" srcset="../docs/screenshots/mobile.webp" width="780" height="1688" />
+            <img src="../docs/screenshots/desktop-light.webp" width="2720" height="1700" loading="lazy" alt="The LayerCost calculator with printer inputs on the left and a recommended price of $15.00 on the right" />
+          </picture>
+          <figcaption>Inputs on one side, price and breakdown on the other. On a phone they become two tabs.</figcaption>
+        </figure>
+
+        <div class="tasks">
+          <div>
+            <h3>Start from a preset</h3>
+            <p>Choose from 13 printers and 8 materials, then correct the price, wattage and lifespan to match what you own.</p>
+          </div>
+          <div>
+            <h3>Save a setup</h3>
+            <p>Profiles store every input under a name. Export them as a JSON file to back up or move to another device.</p>
+          </div>
+          <div>
+            <h3>Send a quote</h3>
+            <p>Quote Summary opens a printable sheet. Internal costs stay hidden unless you tick the box. Save it as a PDF from the print dialog.</p>
+          </div>
+          <div>
+            <h3>Install it</h3>
+            <p>In Chrome or Edge, use Install in Settings. In Safari on iPhone, use Share, then Add to Home Screen.</p>
+          </div>
+        </div>
+
+        <figure class="shot narrow">
+          <img src="../docs/screenshots/quote.webp" width="2720" height="1700" loading="lazy" alt="A printable quotation for the desk organizer showing material, duration, labor and a total of $15.00" />
+          <figcaption>The quote sheet for the same part.</figcaption>
+        </figure>
+      </section>
+
+      <section class="wrap" id="limits">
+        <h2>What to know before you rely on it</h2>
+        <div class="faq">
+          <details>
+            <summary>Where is my data stored?</summary>
+            <p>In your browser's local storage. LayerCost has no server and no analytics. Clearing site data deletes your profiles, so export a backup first.</p>
+          </details>
+          <details>
+            <summary>What does it load from the network?</summary>
+            <p>Exchange rates from open.er-api.com and fonts from Google Fonts. Neither request contains your inputs, though both services see your IP address.</p>
+          </details>
+          <details>
+            <summary>Does it work offline?</summary>
+            <p>Yes, after the first visit. Currency conversion then uses the last rates it fetched, or built-in reference rates if it never fetched any. Text may fall back to a system font.</p>
+          </details>
+          <details>
+            <summary>Why do preset prices look wrong in my currency?</summary>
+            <p>Preset prices are in Turkish lira and are not converted when you apply them. Select TRY, apply the preset, then switch currency. Or type your own purchase price.</p>
+          </details>
+          <details>
+            <summary>Does the price include tax or shipping?</summary>
+            <p>No. Add VAT, marketplace fees and shipping separately.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot">
+        <a class="button" href="../">Open the calculator</a>
+        <p>
+          <a href="https://github.com/AtaCanYmc/layer-cost">Source on GitHub</a>
+          <a href="https://github.com/AtaCanYmc/layer-cost/issues">Report a problem</a>
+          <a href="https://github.com/AtaCanYmc/layer-cost/blob/main/CHANGELOG.md">Changelog</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

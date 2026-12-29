@@ -309,7 +309,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           <div className="pt-2 border-t border-slate-200 dark:border-slate-800/80 flex items-center justify-between">
             <div className="flex items-center gap-2 text-slate-500">
               <Info className="w-4 h-4" />
-              <span className="text-xs">{t('version')}: <strong className="font-mono text-slate-700 dark:text-slate-300">v1.0.0</strong></span>
+              <span className="text-xs">{t('version')}: <strong className="font-mono text-slate-700 dark:text-slate-300">v{__APP_VERSION__}</strong></span>
             </div>
             <button
               type="button"
