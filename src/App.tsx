@@ -100,6 +100,12 @@ export function App() {
 
   const { t } = useTranslation(lang);
 
+  // Keep document language and title in step with the selected UI language
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.title = `${t('tagline')} | LayerCost`;
+  }, [lang, t]);
+
   // Sync theme with <html> class
   useEffect(() => {
     const root = document.documentElement;
@@ -540,6 +546,12 @@ export function App() {
           </div>
 
           <div className="flex items-center gap-4">
+            <a href={`${import.meta.env.BASE_URL}guide/`} hrefLang="en" className="font-bold underline underline-offset-4 hover:text-indigo-600 dark:hover:text-indigo-400">
+              {t('guideLink')}
+            </a>
+            <a href="https://github.com/AtaCanYmc/layer-cost" className="font-bold underline underline-offset-4 hover:text-indigo-600 dark:hover:text-indigo-400">
+              GitHub
+            </a>
             <div className="flex items-center gap-2 clay-inset px-3 py-1 rounded-full">
               {isOnline ? (
                 <>

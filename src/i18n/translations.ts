@@ -169,6 +169,7 @@ export const translations = {
 
     // Footer
     footerText: 'Dokunsal 3D Baskı Maliyet & Fiyatlandırma Sistemi',
+    guideLink: 'Kılavuz (İngilizce)',
   },
 
   en: {
@@ -339,6 +340,7 @@ export const translations = {
 
     // Footer
     footerText: 'Tactile 3D Print Cost & Pricing System',
+    guideLink: 'Guide',
   },
 
   de: {
@@ -509,6 +511,7 @@ export const translations = {
 
     // Footer
     footerText: 'Haptisches 3D-Druck Kosten- & Preiskalkulationssystem',
+    guideLink: 'Anleitung (Englisch)',
   },
 
   fr: {
@@ -679,6 +682,7 @@ export const translations = {
 
     // Footer
     footerText: 'Système tactile de calcul des coûts et tarification 3D',
+    guideLink: 'Guide (en anglais)',
   },
 };
 

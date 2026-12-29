@@ -1,69 +1,54 @@
 # Contributing to LayerCost
 
-Thank you for your interest in contributing to LayerCost! We welcome bug reports, feature requests, documentation improvements, and code contributions.
+Bug reports, preset corrections, translations and code are welcome. For a large change, open an issue first so the approach can be agreed before you write it.
 
----
+## Set up
 
-## 🛠️ Development Setup
+Fork the repository, clone your fork, then run:
 
-1. **Fork and Clone the Repository:**
-   ```bash
-   git clone https://github.com/your-username/layer-cost.git
-   cd layer-cost
-   ```
+```bash
+npm ci
+npm run dev
+```
 
-2. **Install Dependencies:**
-   ```bash
-   npm install
-   ```
+Open `http://localhost:5173/layer-cost/`. The supported Node.js versions are listed in the [README](./README.md#run-it-locally).
 
-3. **Start Development Server:**
-   ```bash
-   npm run dev
-   ```
+## Common changes
 
-4. **Run Linter & Build Verification:**
-   ```bash
-   npm run lint
-   npm run build
-   ```
+**Add or correct a preset.** Edit `src/data/presets.ts`. Prices are in Turkish lira. Link a source for the price and power figures in your pull request.
 
----
+**Change a translation.** Edit `src/i18n/translations.ts`. A new key must be added to `tr`, `en`, `de` and `fr`. A key missing from one language falls back to Turkish.
 
-## 📐 Coding Conventions & Guidelines
+**Change a formula.** Edit `src/utils/calculator.ts`, then update [the cost model](./docs/cost-model.md), the README example, the guide page and `FormulaBreakdown.tsx`.
 
-- **TypeScript Strictness**:
-  - `verbatimModuleSyntax` is enabled in `tsconfig.json`. Use `import type { ... }` when importing types and interfaces.
-  - Avoid using `any`. Use strict union types or generics where appropriate.
-- **Claymorphism Styling System**:
-  - Use custom Clay tokens (`.clay-card`, `.clay-inset`, `.clay-input`, `.clay-btn-primary`, `.clay-btn-secondary`, `.clay-stepper-btn`, `.clay-pill-active`, `.clay-pill-inactive`, `.clay-hero-card`, `.clay-stat-cushion`, `.clay-slider`).
-  - Ensure all colors and contrasts support both `.light` and `.dark` modes.
-- **Internationalization (i18n)**:
-  - Add all user-facing strings to `src/i18n/translations.ts` in both `tr` (Turkish) and `en` (English) dictionaries.
+**Change the interface.** Reuse the controls in `src/components/ui/` and the `clay-` classes in `src/index.css`. Check light and dark themes, and a phone-sized screen.
 
----
+## Code conventions
 
-## 🚀 Pull Request Workflow
+- Use `import type` for type-only imports. `verbatimModuleSyntax` is enabled.
+- Avoid `any`.
+- Keep calculations in `src/utils/`, not in components.
+- Preserve compatibility with data already in users' `localStorage`. See [browser storage](./docs/architecture.md#browser-storage).
 
-1. Create a descriptive feature branch:
-   ```bash
-   git checkout -b feature/your-feature-name
-   # or
-   git checkout -b fix/your-bug-fix
-   ```
-2. Commit your changes with clear, concise commit messages:
-   ```bash
-   git commit -m "feat(i18n): add German language translation"
-   ```
-3. Verify that linting and builds succeed without any errors or warnings:
-   ```bash
-   npm run lint
-   npm run build
-   ```
-4. Push your branch to GitHub and submit a Pull Request.
+## Pull requests
 
----
+Both commands must pass. CI runs them too.
 
-## 💬 Code of Conduct
+```bash
+npm run lint
+npm run build
+```
 
-We are committed to providing a friendly, safe, and welcoming environment for everyone, regardless of gender, sexual orientation, disability, ethnicity, or religion. Please be respectful and collaborative.
+There is no automated test suite yet, so describe what you checked by hand. Include screenshots for visual changes.
+
+Write commit messages as [Conventional Commits](https://www.conventionalcommits.org/). Release Please uses them to choose the next version and write the changelog, so do not edit `CHANGELOG.md` or the version number yourself.
+
+```text
+feat(presets): add Prusa CORE One
+fix(currency): keep cents when converting to EUR
+docs: clarify markup example
+```
+
+## Conduct
+
+Be respectful and constructive. Harassment or discrimination of any kind is not accepted.

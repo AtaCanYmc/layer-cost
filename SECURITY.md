@@ -1,22 +1,22 @@
-# Security Policy
+# Security policy
 
-## Supported Versions
+## Supported versions
 
-LayerCost actively maintains and supports the following versions with security updates:
+Fixes are released for the latest version only. The hosted app always runs the current `main` branch, and installed copies update themselves the next time they are opened online.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 1.0.x   | :white_check_mark: |
-| < 1.0   | :x:                |
+## Report a vulnerability
 
----
+Do not include vulnerability details in a public issue.
 
-## Reporting a Vulnerability
+If the repository's [Security tab](https://github.com/AtaCanYmc/layer-cost/security) shows **Report a vulnerability**, use it to send a private report. Otherwise, open an issue that only asks the maintainer for a private contact channel.
 
-If you discover a security vulnerability in LayerCost, please report it responsibly:
+Include the steps to reproduce, the browser and version, and the impact you expect. You should receive a reply within 48 hours.
 
-1. **Do NOT create a public issue** on GitHub.
-2. Email your vulnerability report to the repository maintainers or open a private GitHub Security Advisory.
-3. Include detailed reproduction steps, potential impact, and suggested remediations if available.
+## Scope
 
-We will acknowledge receipt of your vulnerability report within 48 hours and work with you on a swift resolution.
+LayerCost is a static site with no server, accounts or credentials. Reports of particular interest include:
+
+- Script injection through imported profile files or stored inputs.
+- Problems with the service worker or cached content.
+- Vulnerable dependencies that reach the production bundle.
+- Weaknesses in the GitHub Actions workflows.
