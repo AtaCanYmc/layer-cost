@@ -42,7 +42,7 @@ LayerCost is a browser app for makers and print farms. Enter the numbers from yo
 - **Quotes.** Print a client quotation or save it as a PDF, with internal costs hidden by default.
 - **Installable.** Runs as a standalone app on desktop and mobile, in light or dark theme.
 
-Preset prices are in Turkish lira and are not converted when applied. If you work in another currency, select TRY, apply the preset, then switch.
+Preset prices are reference values stored in Turkish lira and converted to your currency when applied. Local prices differ, so replace them with what you paid.
 
 ## How the price is built
 

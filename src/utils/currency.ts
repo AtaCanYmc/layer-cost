@@ -100,6 +100,12 @@ export const roundMonetaryValue = (value: number, currency: Currency): number =>
   return parseFloat(value.toFixed(2));
 };
 
+// Preset prices are stored in TRY
+export const convertPresetPrice = (price: number, currency: Currency, rates: ExchangeRates): number =>
+  currency === 'TRY'
+    ? price
+    : roundMonetaryValue(convertCurrencyAmount(price, 'TRY', currency, rates), currency);
+
 export const convertAllMonetaryInputs = (
   inputs: CalculationInputs,
   newCurrency: Currency,

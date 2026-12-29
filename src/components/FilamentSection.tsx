@@ -3,6 +3,7 @@ import { CircleDot, Scale, Tag } from 'lucide-react';
 import type { CalculationInputs, InputValue, Language } from '../types/calculator';
 import { FILAMENT_PRESETS, type FilamentPreset } from '../data/presets';
 import { formatCurrency } from '../utils/calculator';
+import { convertPresetPrice, type ExchangeRates } from '../utils/currency';
 import { useTranslation } from '../i18n/translations';
 import { ClayCard } from './ui/ClayCard';
 import { ClayHeader } from './ui/ClayHeader';
@@ -13,6 +14,7 @@ interface FilamentSectionProps {
   inputs: CalculationInputs;
   onChange: (field: keyof CalculationInputs, value: InputValue) => void;
   onApplyPreset: (preset: FilamentPreset) => void;
+  exchangeRates: ExchangeRates;
   lang: Language;
 }
 
@@ -20,6 +22,7 @@ export const FilamentSection: React.FC<FilamentSectionProps> = ({
   inputs,
   onChange,
   onApplyPreset,
+  exchangeRates,
   lang,
 }) => {
   const { t } = useTranslation(lang);
@@ -35,7 +38,7 @@ export const FilamentSection: React.FC<FilamentSectionProps> = ({
   const presetOptions = FILAMENT_PRESETS.map((p) => ({
     id: p.id,
     label: p.name,
-    badge: formatCurrency(p.spoolPrice, inputs.currency, lang),
+    badge: formatCurrency(convertPresetPrice(p.spoolPrice, inputs.currency, exchangeRates), inputs.currency, lang),
   }));
 
   const resinLabel = lang === 'tr' ? 'Reçine' : lang === 'de' ? 'Harz' : lang === 'fr' ? 'Résine' : 'Resin';

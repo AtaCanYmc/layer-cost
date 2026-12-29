@@ -79,7 +79,7 @@ The buffer adds a flat percentage to the base cost. That slightly undercharges a
 
 Switching currency converts spool price, printer price, electricity price, labor rate and extras through USD. Converted values are rounded and stored, so repeated switching can drift by small amounts. Electricity keeps three decimals. Lira amounts of 100 or more are rounded to whole lira. Everything else keeps two decimals.
 
-Preset prices are stored in lira and are applied without conversion.
+Preset prices are stored in lira. Applying a preset converts its price to the selected currency with the same rates and rounding.
 
 ## Not included
 

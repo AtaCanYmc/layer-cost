@@ -40,6 +40,7 @@ import {
   getCachedExchangeRates, 
   fetchLiveExchangeRates, 
   convertAllMonetaryInputs,
+  convertPresetPrice,
   type ExchangeRates 
 } from './utils/currency';
 import { useTranslation } from './i18n/translations';
@@ -279,7 +280,7 @@ export function App() {
       ...prev,
       printerName: preset.name,
       printerPower: preset.powerWatt,
-      printerPrice: preset.price,
+      printerPrice: convertPresetPrice(preset.price, prev.currency, exchangeRates),
       printerLifespanHours: preset.lifespanHours,
     }));
     showToast(`"${preset.name}" ${t('profileLoadedToast')}`);
@@ -289,7 +290,7 @@ export function App() {
     setInputs((prev) => ({
       ...prev,
       filamentType: preset.type,
-      spoolPrice: preset.spoolPrice,
+      spoolPrice: convertPresetPrice(preset.spoolPrice, prev.currency, exchangeRates),
       spoolWeight: preset.spoolWeight,
     }));
     showToast(`"${preset.name}" ${t('profileLoadedToast')}`);
@@ -454,6 +455,7 @@ export function App() {
               inputs={inputs}
               onChange={handleInputChange}
               onApplyPreset={handleApplyFilamentPreset}
+              exchangeRates={exchangeRates}
               lang={lang}
             />
 
