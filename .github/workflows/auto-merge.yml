@@ -1,0 +1,75 @@
+name: Auto-merge
+
+# Runs after CI succeeds on a pull request. Merges the ones opened by the
+# repository owner, and Dependabot updates that contain no major version.
+# It never checks out or runs code from the pull request.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions:
+  actions: write
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: auto-merge
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      OWNER: ${{ github.repository_owner }}
+      HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - name: Merge if eligible
+        id: merge
+        run: |
+          skip() { echo "::notice::Not merging: $1"; exit 0; }
+
+          pr=$(gh pr list --head "$HEAD_BRANCH" --base main --state open \
+            --json number,author,isDraft,headRefOid,isCrossRepository \
+            --jq "map(select(.headRefOid == \"$HEAD_SHA\" and (.isCrossRepository | not))) | first // empty")
+          [ -n "$pr" ] || skip "no open pull request at this commit"
+          [ "$(jq -r .isDraft <<<"$pr")" = false ] || skip "draft"
+
+          number=$(jq -r .number <<<"$pr")
+          author=$(jq -r .author.login <<<"$pr")
+
+          case "$author" in
+            "$OWNER") ;;
+            app/dependabot)
+              types=$(gh api --paginate "repos/$GH_REPO/pulls/$number/commits" --jq '.[].commit.message' \
+                | sed -n 's/^ *update-type: *//p')
+              [ -n "$types" ] || skip "Dependabot update type is unknown"
+              if grep -qvE '^version-update:semver-(minor|patch)$' <<<"$types"; then
+                skip "contains a major or unrecognized update"
+              fi
+              ;;
+            *) skip "opened by $author" ;;
+          esac
+
+          # The workflow token is not allowed to merge changes to workflow files.
+          files=$(gh api --paginate "repos/$GH_REPO/pulls/$number/files" --jq '.[] | .filename, (.previous_filename // empty)')
+          if grep -q '^\.github/workflows/' <<<"$files"; then
+            skip "changes workflow files, merge it by hand"
+          fi
+
+          gh pr merge "$number" --merge --match-head-commit "$HEAD_SHA"
+          echo "merged=true" >> "$GITHUB_OUTPUT"
+
+      # A merge made with the workflow token does not trigger push workflows.
+      - name: Start deployment and release workflows
+        if: steps.merge.outputs.merged == 'true'
+        run: |
+          gh workflow run deploy.yml --ref main
+          gh workflow run release-please.yml --ref main

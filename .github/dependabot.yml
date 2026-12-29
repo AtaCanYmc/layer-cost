@@ -19,6 +19,10 @@ updates:
       dependencies:
         patterns:
           - "*"
+        # Major updates get their own pull requests, which are merged by hand.
+        update-types:
+          - "minor"
+          - "patch"
 
   # Maintain dependencies for GitHub Actions
   - package-ecosystem: "github-actions"
